@@ -29,6 +29,20 @@ go.work.sum
 # env file
 .env
 
+# Local builds, profiles, and private runtime data
+/dist/
+*.syso
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.lock
+port.txt
+config.json
+secrets.json
+.env.*
+
 # Editor/IDE
 # .idea/
 # .vscode/

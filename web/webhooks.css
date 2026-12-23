@@ -1,0 +1,48 @@
+/* Discord destinations */
+.hook-heading,.hook-row,.hook-actions,.hook-types,.hook-empty{display:flex;align-items:center}
+.hook-heading,.hook-row{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hook-heading .primary{min-height:38px;padding:9px 13px;font-size:13px}
+.hook-heading+p{margin-top:10px}
+#watch-delivery-mode legend{padding-top:16px;margin:0 0 8px}
+#watch-delivery-mode .seg{grid-template-columns:1fr 1fr}
+#watch-delivery-mode .seg span{display:grid;align-items:center;padding-inline:4px}
+#delivery-watchlist{gap:3px;color:var(--lilac);font-weight:600;font-size:13px;margin-top:7px}
+#delivery-watchlist:hover{text-decoration:underline}
+#delivery-watchlist svg{width:15px;height:15px}
+#watch-delivery{border-top:1px solid var(--line);margin-top:16px}
+#watch-delivery label{display:flex;align-items:baseline;gap:8px}
+#watch-delivery label span{margin:0}
+#watch-webhook-help.warn{color:var(--amber)}
+#webhook-list{list-style:none;padding:0;margin:18px 0 0}
+#webhook-list li{border-top:1px solid var(--line);padding:16px 0}
+#webhook-list li:last-child:not(.hook-empty){padding-bottom:0}
+#webhook-list .hook-empty{border:1px dashed #534660;background:var(--well);border-radius:12px;padding:22px 18px;align-items:flex-start;gap:13px}
+.hook-empty>svg{color:var(--lilac);width:25px;height:25px}
+.hook-empty .hint{margin-top:6px}
+.hook-info{min-width:0;flex:1 1 225px}
+.hook-info h3{font-size:15px}
+.hook-types{gap:7px;flex-wrap:wrap;margin-top:7px}
+.webhooks .hook-types .pill{margin:0;display:inline-flex;align-items:center;gap:5px;padding:3px 8px}
+.hook-types svg{width:14px;height:14px}
+.hook-actions{gap:2px;flex-wrap:wrap}
+.hook-actions [data-act=test-hook]{color:var(--lilac);font-size:13px;min-height:36px;padding:8px 11px;gap:7px;margin-right:5px}
+.hook-save .secondary:first-child{margin-right:auto}
+.hook-actions svg{width:17px;height:17px}
+.hook-actions [data-act=remove-hook]:hover,.hook-actions [data-act=remove-hook]:focus-visible{color:var(--red);background:#54243b7d}
+#webhook-list .error{margin-top:9px;font-size:13px}
+.hook-prefs{border-top:1px solid var(--line);margin-top:18px}
+.hook-prefs legend{padding:0 12px 0 0;margin:0}
+.hook-prefs .choice{margin-top:10px}
+@media(max-width:480px){
+  .hook-heading,.hook-row{gap:9px}
+  .hook-heading .primary{width:100%}
+  #webhook-list .hook-empty{padding:16px 14px;gap:10px}
+  .hook-row{align-items:flex-start}
+  .hook-info{flex-basis:100%}
+  .hook-actions{width:100%}
+  .hook-actions [data-act=test-hook]{margin-right:auto}
+  .hook-save.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hook-save .secondary:first-child{grid-column:1/-1;grid-row:2;margin:0}
+  .hook-save button{padding-inline:7px}
+  .hook-types{gap:6px}
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#13111e">
+  <title>UwU Alerts</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/snipes.css">
+  <link rel="stylesheet" href="/webhooks.css">
+  <link rel="stylesheet" href="/runner.css">
+  <link rel="stylesheet" href="/help.css">
+  <script src="/help.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip navigation</a>
+  <header>
+    <div class="rail">
+      <a href="#watchlist" class="brand" aria-label="UwU Alerts home">
+        <img width="40" height="40" src="/mark.svg" alt="">
+        <span>UwU Alerts</span><small>Local</small>
+      </a>
+      <nav aria-label="Main">
+        <a href="#watchlist"><svg aria-hidden="true"><use href="/icons.svg#watch"/></svg>Watchlist</a>
+        <a href="#snipes" aria-label="Price snipe alerts"><svg aria-hidden="true"><use href="/icons.svg#ticket"/></svg><span>Price snipe<span class="nav-long"> alerts</span></span></a>
+        <a href="#retainers"><svg aria-hidden="true"><use href="/icons.svg#users"/></svg>Retainers</a>
+        <a href="#alerts"><svg aria-hidden="true"><use href="/icons.svg#bell"/></svg>Alerts<span class="dot" id="alert-dot" hidden></span></a>
+        <a href="#inbox"><svg aria-hidden="true"><use href="/icons.svg#mail"/></svg>Inbox<span class="dot" id="news-dot" hidden></span></a>
+      </nav>
+      <div class="tools">
+        <a href="#help" class="help-link" aria-label="Help and FAQ" title="Help and FAQ"><svg aria-hidden="true"><use href="/icons.svg#help"/></svg><span>Help</span></a>
+        <button data-act="feedback" class="link" aria-label="Send feedback"><svg aria-hidden="true"><use href="/icons.svg#chat"/></svg><span>Feedback</span></button>
+        <a href="#settings" class="icon" aria-label="Settings" title="Settings"><svg aria-hidden="true"><use href="/icons.svg#settings"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <section id="runner-strip" aria-label="Scanner status">
+    <div class="scanner-rail">
+      <span id="scanner-mode" class="scanner-state">Waiting for status</span>
+      <div id="scanner-metrics"></div>
+      <a class="log-link" href="#logs"><svg aria-hidden="true"><use href="/icons.svg#signal"/></svg>View logs</a>
+    </div>
+  </section>
+  <div id="offline" role="status" hidden>Connection to the local app lost. Reconnecting…</div>
+  <div id="announcement"></div>
+  <main tabindex="-1" id="main">
+    <p class="loading" role="status">Opening your local dashboard…</p>
+  </main>
+  <footer><span id="version"></span></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <section id="market-popup" aria-label="New market alerts" hidden>
+    <div id="popup-copy" role="status" aria-atomic="true"></div>
+    <button type="button" class="icon" data-act="dismiss-popup" aria-label="Dismiss notification" title="Dismiss notification"><svg aria-hidden="true"><use href="/icons.svg#close"/></svg></button>
+    <a href="#alerts" class="link" data-act="show-alerts">View alerts <svg aria-hidden="true"><use href="/icons.svg#right"/></svg></a>
+  </section>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

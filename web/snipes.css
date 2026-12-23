@@ -1,0 +1,140 @@
+/* Independent price monitors, shared item picker */
+.rail nav a{white-space:nowrap}
+.rail nav a[href="#snipes"]{line-height:1.2}
+dialog:has(.item-editor){width:min(560px,calc(100vw - 28px))}
+dialog:has(.item-editor[data-form=snipe]){width:min(700px,calc(100vw - 28px))}
+.item-editor legend{margin-block:0 6px;padding-top:14px}
+.item-editor .choice{margin-top:14px}
+.item-editor label[for]{margin-top:14px}
+.item-editor .rule>.choice{margin:0}
+.rule-choice{position:relative;display:flex;align-items:center;gap:5px;margin-top:10px}
+.item-editor .rule-choice .choice,.rule>.rule-choice{margin:0}
+.rule-info{flex:none;width:30px;height:30px;border-radius:50%;color:var(--lilac)}
+.rule-info svg{width:17px;height:17px}
+.rule-info:hover,.rule-info[aria-expanded=true]{color:var(--ink);background:#43365b}
+.rule-tip{position:absolute;bottom:100%;left:0;width:min(100%,370px);z-index:4;padding:13px 16px;border:1px solid #655381;border-radius:12px;background:#302741;color:#e7deef;box-shadow:0 8px 28px #05030d77;font-size:13px;line-height:1.5}
+.rule-tip.below{bottom:auto;top:100%}
+.rule-tip strong{display:block;font-size:14px;color:var(--ink);margin-bottom:5px}
+.rule-tip span{display:block;margin-block:5px}
+.rule-tip b{color:var(--mint);margin-right:4px}
+.rule-tip span+span b{color:var(--rose)}
+.item-editor #search-status:empty{display:none}
+.item-editor .actions.end{margin-top:18px}
+.alert-tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--well);margin-top:16px}
+.alert-tabs button{flex:1;padding:9px 6px;color:var(--muted);border-radius:9px;font-size:14px;font-weight:600;line-height:1.3}
+.alert-tabs button:hover{background:var(--high)}
+.alert-tabs button[aria-selected=true]{color:var(--rose);background:#462840}
+.alert-tabs button[data-mode=snipe][aria-selected=true]{color:var(--mint);background:#203d3f}
+.alert-tabs button svg{width:17px;height:17px}
+#snipe-scope{border:0;margin-top:3px}
+.target-tools{display:flex;gap:6px;align-items:center;margin-top:10px}
+.target-tools .field{flex:1}
+.target-tools .link{padding:8px;color:var(--lilac);white-space:nowrap}
+.target-tools .link:disabled{cursor:default}
+#target-query{font-size:14px;padding-block:7px}
+#target-list{overflow:auto;max-height:156px;overscroll-behavior:contain;border:1px solid var(--line);background:var(--well);margin-top:8px;padding:4px;border-radius:11px}
+#target-list fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#target-list .choice{margin:0;padding:7px 9px;border-radius:7px;font-size:14px;line-height:1.35;gap:9px;overflow-wrap:anywhere}
+#target-list .choice:hover{background:var(--high)}
+#target-list .choice:has(:checked){color:var(--mint);background:#203739}
+#target-list input{width:16px;height:16px;accent-color:var(--mint)}
+#target-list small{font-size:12px;color:var(--muted)}
+#no-targets{margin:10px}
+#target-total{color:var(--muted)}
+#snipe-summary{font-size:14px;color:var(--muted);flex:1}
+.snipe-list .field{max-width:300px}
+.snipe-list .blank button{margin-top:22px}
+.snipe-line{display:grid;align-items:center;grid-template-columns:minmax(160px,1.18fr) 1fr 1fr 1.2fr .78fr 80px;gap:14px;padding:18px 22px;font-size:14px;font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
+.snipe-line.labels{padding-block:12px;background:var(--well);color:var(--muted);font-size:12px;font-weight:600}
+.snipe-line .actions{gap:4px;flex-wrap:nowrap}
+.snipe-line .actions svg{width:17px;height:17px}
+.snipe-line small{margin-top:4px;font-size:12px}
+.snipe-line>div{overflow-wrap:anywhere}
+.snipe-results{margin:0 18px 16px;padding:14px 16px 7px;border-radius:12px;background:var(--well)}
+.snipe-results>small{margin-bottom:9px;color:var(--lilac)}
+.snipe-results p{font-size:14px;margin-bottom:7px}
+.result-scroll{overflow:auto;max-height:410px}
+.result-scroll table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+.result-scroll th,.result-scroll td{text-align:left;padding:9px 12px;border-top:1px solid var(--line)}
+.result-scroll th{font-weight:600}
+.result-scroll th:first-child{padding-left:0}
+.result-scroll thead th{background:var(--well);position:sticky;top:0;color:var(--muted);font-size:12px}
+.result-scroll small{font-size:12px}
+.result-scroll .warn{white-space:normal;overflow-wrap:anywhere}
+.result-scroll time{color:var(--muted);font-size:13px}
+@media(max-height:900px) and (min-width:620px) and (max-width:879px){
+  dialog:has(.item-editor[data-form=snipe]){max-height:96dvh;padding-block:20px}
+  .item-editor[data-form=snipe] .hint,.item-editor[data-form=snipe] .alert-tabs{margin-top:7px}
+  .item-editor[data-form=snipe] label[for],.item-editor[data-form=snipe] .choice{margin-top:8px}
+  .item-editor[data-form=snipe] legend{padding-top:8px}
+  .item-editor[data-form=snipe] .actions.end{margin-top:10px}
+  .item-editor[data-form=snipe] :is(#search,#minimum,#target,.seg span){padding-block:6px}
+  #target-list{max-height:150px}
+}
+@media(min-width:880px){
+  dialog:has(.item-editor[data-form=snipe]){width:min(960px,calc(100vw - 48px));max-height:95dvh;padding:26px 30px}
+  .item-editor[data-form=snipe] .editor-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:26px;margin-top:20px}
+  .item-editor[data-form=snipe] .item-criteria{min-width:0}
+  .item-editor[data-form=snipe] .item-criteria>label:first-child,.item-editor[data-form=snipe] .item-head{margin-top:0}
+  .item-editor[data-form=snipe] .item-head{font-size:21px}
+  #snipe-scope{border-left:1px solid var(--line);padding-left:26px;margin:0}
+  #snipe-scope legend{padding-top:0;margin-bottom:8px}
+  #target-list fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #target-list{max-height:clamp(152px,calc(95dvh - 400px),228px);scrollbar-width:thin;scrollbar-color:#66587d transparent}
+  #target-list .choice{padding:7px 8px;gap:8px}
+  .item-editor[data-form=snipe] .actions.end{border-top:1px solid var(--line);padding-top:17px}
+}
+@media(max-width:1140px){
+  .rail nav a{padding-inline:9px}
+  .rail .tools .link span{display:none}
+}
+@media(max-width:1030px){
+  .rail .nav-long{display:none}
+  .rail{gap:12px}
+  .rail nav{gap:2px}
+  .snipe-line{grid-template-columns:1.5fr 1fr 1fr 80px}
+  .snipe-line.labels{display:none}
+  .snipe-line .item-name{grid-column:1/3}
+  .snipe-line .snipe-location{grid-column:2;grid-row:2}
+  .snipe-line .snipe-limit{grid-column:1;grid-row:2}
+  .snipe-line .snipe-best{grid-column:3/5;grid-row:2}
+  .snipe-line .snipe-limit:before,.snipe-line .snipe-best:before,.snipe-line .snipe-location:before{display:block;font-size:12px;color:var(--faint);margin-bottom:4px}
+  .snipe-line .snipe-limit:before{content:'Price target'}
+  .snipe-line .snipe-location:before{content:'Markets'}
+  .snipe-line .snipe-best:before{content:'Best match'}
+}
+@media(max-width:960px){
+  .rail nav svg{display:none}
+}
+@media(max-width:740px){
+  .rail nav a{padding-inline:4px;flex:auto}
+  .rail .tools .link span{display:block}
+  .snipe-results{margin-inline:8px;padding-inline:12px}
+  .snipe-line{padding:14px;gap:10px}
+  .snipe-list .filters .field{flex:auto}
+}
+@media(max-width:620px){
+  .rail .tools .link span{display:none}
+  #target-list fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .snipe-line{grid-template-columns:1fr 1fr}
+  .snipe-line .item-name{grid-column:1}
+  .snipe-line .snipe-best{grid-column:1;grid-row:3}
+  .snipe-line .actions{grid-column:2;grid-row:1;justify-content:end}
+  .snipe-line>div:nth-child(5){grid-column:2;grid-row:3}
+  .snipe-list .filters .field{max-width:none}
+  .alert-tabs button{font-size:13px}
+  .alert-tabs button svg{display:none}
+}
+@media(max-width:440px){
+  .rail nav a{font-size:12px;padding-inline:3px}
+  .rail nav .dot{right:0;top:3px}
+  .target-tools{flex-wrap:wrap;gap:0 6px}
+  .target-tools .field{flex-basis:100%}
+  #target-list{margin-top:0}
+  #target-list .choice{font-size:13px;padding:7px 5px;gap:5px}
+  .snipe-list .filters .field{flex-basis:100%}
+}
+@media(max-width:365px){
+  .rail nav a{font-size:11px;padding-inline:1px}
+  .rail .brand small{display:none}
+}

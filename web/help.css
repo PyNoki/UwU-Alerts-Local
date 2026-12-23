@@ -1,0 +1,83 @@
+/* Help and FAQ */
+.help-link{min-height:38px;min-width:38px;padding:7px 9px;border-radius:9px;font-size:14px;font-weight:550;color:var(--muted)}
+.help-link:hover{color:var(--ink);background:#ffffff0b}
+.help-link[aria-current]{color:var(--rose);background:#ff8fbc15}
+.help-link svg{width:18px;height:18px}
+.help-search{width:min(100%,380px)}
+.page-head:has(.help-search) .actions{width:min(100%,380px)}
+.help-layout{display:grid;grid-template-columns:267px minmax(0,1fr);gap:36px;align-items:start}
+.help-sidebar{position:sticky;top:20px}
+.help-topics{padding:9px;display:grid;gap:3px}
+.help-topics button{min-height:43px;justify-content:flex-start;gap:10px;text-align:left;padding:9px 12px;border-radius:9px;color:var(--muted);font-size:14px}
+.help-topics button span{margin-left:auto;color:var(--faint);font-size:12px;font-variant-numeric:tabular-nums}
+.help-topics svg,.help-support svg{width:17px;height:17px}
+.help-topics button:hover{background:var(--high);color:var(--ink)}
+.help-topics button[aria-pressed=true]{background:#3f3153;color:#fee7ff}
+.help-topics button[aria-pressed=true] svg{color:var(--rose)}
+.help-topics button[aria-pressed=true] span{color:var(--lilac)}
+.help-picker{display:none}
+.help-main{min-width:0}
+.help-overview,.help-support,.help-group summary,.help-group h2{display:flex;align-items:center}
+.help-overview,.help-support,.help-group summary{justify-content:space-between;gap:14px}
+.help-overview{color:var(--muted);font-size:14px;min-height:34px;margin:-5px 0 12px}
+.help-overview .link,#help-reset{color:var(--lilac)}
+.help-group{margin-bottom:26px}
+.help-group h2,.help-support h2{font-size:19px;letter-spacing:-.25px}
+.help-group h2{gap:10px;margin-bottom:12px}
+.help-group h2 svg{color:var(--lilac);width:20px;height:20px}
+.help-group .panel{overflow:hidden}
+.help-group details:not([hidden])~details{border-top:1px solid var(--line)}
+.help-group summary{cursor:pointer;list-style:none;line-height:1.45;font-weight:600;padding:17px 20px;overflow-wrap:anywhere}
+.help-group summary::-webkit-details-marker{display:none}
+.help-group summary:hover{background:#ffffff04}
+.help-group summary:focus-visible{outline-offset:-3px}
+.help-group summary svg{color:var(--muted)}
+.help-group details[open] summary{color:var(--rose)}
+.help-group details[open] summary svg{transform:rotate(180deg);color:inherit}
+.help-answer{padding:0 42px 20px 20px;line-height:1.65;font-size:14px;color:#c7c1d8;overflow-wrap:anywhere}
+.help-answer p{color:inherit}
+.help-answer strong{color:var(--ink);font-weight:600}
+.help-answer a{display:inline;padding:0;color:var(--lilac);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#7c6aa9}
+.help-answer a:hover{color:var(--rose)}
+.help-answer ol,.help-answer ul{margin:0;padding-left:22px}
+.help-answer li::marker{color:var(--lilac);font-weight:600}
+.help-answer li+li,.help-answer>*+*{margin-top:8px}
+.help-answer code{background:var(--well);padding:2px 5px;border-radius:4px;color:var(--ink)}
+.help-support{flex-wrap:wrap;padding:20px 22px}
+.help-support p{font-size:14px;margin-top:4px}
+.help-support .secondary{white-space:nowrap}
+#help-empty{margin-bottom:20px;padding:40px 18px}
+@media(min-width:741px) and (max-width:1240px){
+  .rail .tools .link span{display:none}
+}
+@media(min-width:741px) and (max-width:1100px){
+  .help-link span,.rail .nav-long{display:none}
+  .rail{gap:10px}
+}
+@media(min-width:741px) and (max-width:835px){
+  .rail nav a{padding-inline:6px}
+  .rail .tools{gap:1px}
+}
+@media(max-height:460px){
+  .help-sidebar{position:static}
+}
+@media(max-width:850px){
+  .help-layout{grid-template-columns:1fr;gap:16px}
+  .help-topics{display:none}
+  .help-picker{display:block}
+  .help-sidebar{position:static}
+  .help-overview{margin-bottom:6px}
+}
+@media(max-width:740px){
+  .page-head:has(.help-search) .actions,.help-search{width:100%}
+  .help-group summary{padding:15px 16px;gap:8px}
+  .help-answer{padding:0 16px 17px}
+  .help-support{padding:17px 16px}
+}
+@media(max-width:480px){
+  .help-link span{display:none}
+  .rail .tools{gap:2px}
+}
+@media(max-width:410px){
+  .rail .brand small{display:none}
+}

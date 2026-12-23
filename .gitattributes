@@ -1,0 +1,5 @@
+# Keep the embedded dashboard and world list byte-identical on Windows.
+web/* text eol=lf
+worlds.json text eol=lf
+*.go text eol=lf
+*.ico binary
