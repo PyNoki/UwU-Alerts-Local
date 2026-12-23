@@ -4,7 +4,7 @@
 const $ = (sel, root=document) => root.querySelector(sel);
 const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
 const ui = $('#main'), modal = $('#dialog');
-const repo = 'https://github.com/PyNoki/FFXIV-Undercut-Alerts';
+const repo = 'https://github.com/PyNoki/UwU-Alerts-Local';
 const pages = {watchlist:'Watchlist', snipes:'Price snipe alerts', retainers:'Retainers', alerts:'Alerts', inbox:'Inbox', settings:'Settings', logs:'Runner logs', help:'Help & FAQ'};
 const esc = value => String(value ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[s]));
 const icon = name => `<svg aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`;
@@ -278,7 +278,7 @@ function updateChrome() {
     if (el.hash==='#'+page) el.setAttribute('aria-current','page');
     else el.removeAttribute('aria-current');
   });
-  document.title=pages[page]+' · UwU Alerts';
+  document.title=pages[page]+' · UwU Alerts Local';
   $('#alert-dot').hidden=!state.alerts.some(a=>!a.read);
   let unread=false;
   try {

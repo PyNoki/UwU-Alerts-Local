@@ -13,7 +13,7 @@ import (
 	"unicode/utf8"
 )
 
-const version = "0.1.0-dev.9"
+const version = "0.1.0-dev.10"
 
 //go:embed worlds.json
 var worldData []byte

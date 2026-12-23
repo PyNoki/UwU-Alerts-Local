@@ -17,7 +17,7 @@ import (
 
 const (
 	marketURL       = "https://universalis.app/api/v2"
-	marketAgent     = "FFXIV-Undercut-Alerts (+https://github.com/PyNoki/FFXIV-Undercut-Alerts)"
+	marketAgent     = repoName + " (+" + repoURL + ")"
 	marketBatchSize = 10
 	marketFeedLimit = 200                    // leave large watchlists on batched polling
 	marketSpacing   = 500 * time.Millisecond // one request at a time, at most two per second

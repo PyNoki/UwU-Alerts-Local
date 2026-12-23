@@ -1,4 +1,4 @@
-# FFXIV Undercut Alerts
+# UwU Alerts Local
 
 > [!WARNING]
 > **Unsigned Windows app · What to expect on first launch**
@@ -7,9 +7,11 @@
 >
 > Built with **Astra 6.3** using data from **UwU Alerts**. Live market prices come from Universalis.
 
-**[Download UwUAlerts.exe for Windows x64](https://github.com/PyNoki/FFXIV-Undercut-Alerts/releases/download/v0.1.0-dev.9/UwUAlerts.exe)** · [v0.1.0-dev.9 pre-release notes and checksum](https://github.com/PyNoki/FFXIV-Undercut-Alerts/releases/tag/v0.1.0-dev.9)
+**[Download UwUAlerts.exe for Windows x64](https://github.com/PyNoki/UwU-Alerts-Local/releases/download/v0.1.0-dev.10/UwUAlerts.exe)** · [v0.1.0-dev.10 pre-release notes and checksum](https://github.com/PyNoki/UwU-Alerts-Local/releases/tag/v0.1.0-dev.10)
 
 **UwU Alerts Local** tracks Final Fantasy XIV market board undercuts and target prices on your Windows PC. Download just the EXE. It includes the dashboard, SQLite database engine, sounds and help guide. It creates your own profile when you first open it.
+
+**Upgrading from v0.1.0-dev.9 or earlier?** Install this update manually. Older builds may miss update checks and announcements after the repository rename. Verify the new EXE below, quit the running app from the tray, then replace the old EXE and reopen it. Your watchlist and settings stay in your local profile.
 
 ## Download and run on Windows
 
@@ -20,7 +22,7 @@
    Get-FileHash -Algorithm SHA256 -LiteralPath .\UwUAlerts.exe
    ```
 
-   The SHA-256 for **v0.1.0-dev.9** is `13F802E0A54168E4DB0CDCC766D70343A71EA48822ED3F6D5C2BB90C99254AAE`. If it differs or your antivirus reports a threat, stop and leave the file closed.
+   The SHA-256 for **v0.1.0-dev.10** is `E686620A8B8498AB8CEA5AF25E9245391C8D3864EBA7C3800D435B3A05F3C107`. If it differs or your antivirus reports a threat, stop and leave the file closed.
 3. Double-click **UwUAlerts.exe**. If [SmartScreen identifies an unrecognized app](https://learn.microsoft.com/windows/apps/package-and-deploy/publish-first-app), select **More info**. If the file matches, you trust the source and Windows offers **Run anyway**, select it to launch. Leave Windows security protections enabled.
 4. The dashboard opens in your browser. Look for the pink cat in the system tray to reopen it later. Open **Help** for step-by-step setup and troubleshooting.
 
@@ -100,8 +102,8 @@ The dashboard listens on the local loopback address only. Other programs on the 
 - [Universalis](https://docs.universalis.app/) receives world and item IDs. The app checks only watched markets, in groups of up to 10 items per world. It subscribes to [live updates](https://github.com/Universalis-FFXIV/Universalis/blob/v2/docs/design/realtime.md) for up to 200 item/world pairs. A live event triggers a fresh check. The app checks again periodically to cover missed events. Larger watchlists or a disconnected feed use scheduled checks. The first build supports 40 retainers and 100 items.
 - [XIVAPI](https://v2.xivapi.com/docs/guides/search/) receives your item search. The world picker is bundled. No game plugin, account or developer key is needed.
 - **Discord** is optional. Alerts may include retainer names and prices visible to the selected channels. Keep each webhook URL private and remove the webhook in Discord if exposed.
-- **GitHub** supplies release checks and the admin inbox on startup by default. Disable these checks in Settings or use **Check now**. A newer stable release gets a link to the [release page](https://github.com/PyNoki/FFXIV-Undercut-Alerts/releases). Quit the app and replace the executable when ready. The app does not run downloaded code automatically.
-- **Feedback** opens the UwU Alerts Discord invite or the GitHub issue form. Nothing is posted automatically.
+- **GitHub** supplies release checks and the admin inbox on startup by default. Disable these checks in Settings or use **Check now**. A newer stable release gets a link to the [release page](https://github.com/PyNoki/UwU-Alerts-Local/releases). Quit the app and replace the executable when ready. The app does not run downloaded code automatically.
+- **Feedback** opens the UwU Alerts Discord invite or the [GitHub issue form](https://github.com/PyNoki/UwU-Alerts-Local/issues/new). Nothing is posted automatically.
 
 ## Build on Windows
 

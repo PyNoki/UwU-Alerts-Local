@@ -1,4 +1,4 @@
-module github.com/PyNoki/FFXIV-Undercut-Alerts
+module github.com/PyNoki/UwU-Alerts-Local
 
 go 1.27.5
 

@@ -5,11 +5,39 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"os"
 	"reflect"
 	"strings"
 	"testing"
 	"time"
 )
+
+func TestRepositoryLinks(t *testing.T) {
+	module, err := os.ReadFile("go.mod")
+	if err != nil {
+		t.Fatal(err)
+	}
+	firstLine, _, _ := strings.Cut(string(module), "\n")
+	if strings.TrimSpace(firstLine) != "module github.com/"+newsRepo {
+		t.Fatal("GitHub repository and Go module disagree")
+	}
+	js, err := web.ReadFile("web/app.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(js), repoURL) {
+		t.Fatal("dashboard feedback and trusted links must use the same repository as update checks")
+	}
+	readme, err := os.ReadFile("README.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, link := range []string{releasePage + "/download/", releasePage + "/tag/", repoURL + "/issues/new"} {
+		if !strings.Contains(string(readme), link) {
+			t.Errorf("README is missing a link to %s", link)
+		}
+	}
+}
 
 func TestNewerStable(t *testing.T) {
 	for _, tc := range []struct {
@@ -43,7 +71,7 @@ type newsFixtures map[string]struct {
 func (f newsFixtures) RoundTrip(r *http.Request) (*http.Response, error) {
 	response, ok := f[r.URL.String()]
 	if !ok || r.Method != "GET" || r.Body != nil || r.Header.Get("Authorization") != "" ||
-		r.Header.Get("Cookie") != "" || r.UserAgent() != "FFXIV-Undercut-Alerts" {
+		r.Header.Get("Cookie") != "" || r.UserAgent() != repoName {
 		return nil, errors.New("unexpected outgoing request")
 	}
 	if _, ok := r.Context().Deadline(); !ok {

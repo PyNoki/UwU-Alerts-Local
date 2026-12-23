@@ -13,10 +13,12 @@ import (
 )
 
 const (
-	newsRepo        = "PyNoki/FFXIV-Undercut-Alerts"
+	repoName        = "UwU-Alerts-Local"
+	newsRepo        = "PyNoki/" + repoName
+	repoURL         = "https://github.com/" + newsRepo
 	releaseAPI      = "https://api.github.com/repos/" + newsRepo + "/releases/latest"
 	announcementURL = "https://raw.githubusercontent.com/" + newsRepo + "/main/announcements.json"
-	releasePage     = "https://github.com/" + newsRepo + "/releases"
+	releasePage     = repoURL + "/releases"
 	newsByteLimit   = 256 << 10
 )
 
@@ -165,7 +167,7 @@ func getNewsJSON(ctx context.Context, client *http.Client, endpoint string, dest
 		return err
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "FFXIV-Undercut-Alerts")
+	req.Header.Set("User-Agent", repoName)
 	resp, err := client.Do(req)
 	if err != nil {
 		return err
